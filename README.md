@@ -134,14 +134,15 @@
 
 ![Confusion Matrix and Top 15 Features (Permutation Importance)](classification_results.png)
 
+
 ### 2. Daily Rate Regression (`adr > 0`)
 *Dummy mean baseline: **MAE = 38.73** | **RMSE = 50.08***
 
-| Model | Train R² | Test R² | MAE | RMSE |
-| :--- | :---: | :---: | :---: | :---: |
-| Linear Regression | 0.5639 | 0.5580 | 25.2921 | 33.2940 |
-| HistGradientBoosting (Baseline) | 0.8480 | 0.8351 | 13.9272 | 20.3351 |
-| Random Forest | 0.9790 | 0.8517 | 11.9520 | 19.2829 |
-| **HistGradientBoosting (Tuned)**\* | — | **0.8632** | **12.24** | **18.52** |
+| Model | Train R² | Test R² | MAE | RMSE | Train–Test R² Gap |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Linear Regression | 0.5639 | 0.5580 | 25.2921 | 33.2940 | 0.0059 |
+| HistGradientBoosting (Baseline) | 0.8480 | 0.8351 | 13.9272 | 20.3351 | 0.0129 |
+| Random Forest | 0.9790 | 0.8517 | 11.9520 | 19.2829 | 0.1273 |
+| **HistGradientBoosting (Tuned)** | **0.9055** | **0.8636** | **12.2279** | **18.4962** | **0.0419** |
 
-*\*Values from the notebook's final summary run (output cell pending re-run).*
+> Compared to the dummy baseline, the tuned model cut **MAE by 68.4%** and **RMSE by 63.1%**, while slashing the overfitting gap vs. Random Forest from `0.1273` to `0.0419`. Top price drivers (Permutation Importance): `reserved_room_type`, `is_peak_summer`, `arrival_month_num`, `arrival_date_week_number`, `meal`, and `agent`.
