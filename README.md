@@ -146,3 +146,4 @@
 | **HistGradientBoosting (Tuned)** | **0.9055** | **0.8636** | **12.2279** | **18.4962** | **0.0419** |
 
 > Compared to the dummy baseline, the tuned model cut **MAE by 68.4%** and **RMSE by 63.1%**, while slashing the overfitting gap vs. Random Forest from `0.1273` to `0.0419`. Top price drivers (Permutation Importance): `reserved_room_type`, `is_peak_summer`, `arrival_month_num`, `arrival_date_week_number`, `meal`, and `agent`.
+> 
