@@ -1,4 +1,7 @@
 # 🏨 Hotel Booking Cancellation & ADR Prediction
+## 🚀 Live Demo
+
+**[جرّب التطبيق مباشرة على Streamlit](https://hotel-booking-app-kkw5ixql4u3mnmextyzck7.streamlit.app/)**
 
 مشروع تعلّم آلي متكامل (End-to-End Machine Learning) يهدف إلى حل مشكلتين أساسيتين في قطاع الضيافة والفنادق باستخدام بيانات الحجوزات الفندقية (`hotel_bookings_v2.csv`):
 
