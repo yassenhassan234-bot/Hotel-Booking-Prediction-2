@@ -118,3 +118,30 @@
 * **تجنّب تسريب البيانات (Data Leakage):** التحقق من أثر متغير `assigned_room_type` في نموذج إلغاء الحجز (حيث يُعيَّن غالباً قرب موعد الوصول).
 * **التعامل مع الفئات الكثيرة (High Cardinality):** استخدام `min_frequency` أو تقنيات ترميز بديلة لأعمدة مثل `agent` (`331` فئة) و `country` (`178` فئة).
 * **التعامل مع القيم المتطرفة:** فحص تأثير القيم القصوى في `total_nights` و `days_in_waiting_list` و `previous_cancellations` على دقة النماذج الخطية ومقياس `RMSE`.
+## 📊 Model Results
+
+### 1. Cancellation Classification (`is_canceled`)
+*Majority-class baseline accuracy: **72.22%** (Test set: 16,970 bookings)*
+
+| Model | Threshold | Train Acc | Test Acc | Precision | Recall | F1 | ROC-AUC | PR-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression | 0.50 | 0.7950 | 0.7907 | 0.6774 | 0.4708 | 0.5556 | 0.8329 | — |
+| Random Forest | 0.50 | 0.9971 | 0.8318 | 0.7373 | 0.6131 | 0.6695 | 0.8875 | — |
+| HistGradientBoosting (Baseline) | 0.50 | 0.8396 | 0.8282 | 0.7285 | 0.6083 | 0.6630 | 0.8886 | — |
+| **HistGradientBoosting (Tuned)** | **0.34** | — | **0.8166** | **0.6402** | **0.7758** | **0.7015** | **0.8939** | **0.7719** |
+
+> Threshold tuning on a separate validation split (0.50 → 0.34) boosted cancellation **Recall from 60.83% to 77.58%**, catching **3,658 / 4,715** real cancellations (TN: 10,199 · FP: 2,056 · FN: 1,057 · TP: 3,658).
+
+![Confusion Matrix and Top 15 Features (Permutation Importance)](classification_results.png)
+
+### 2. Daily Rate Regression (`adr > 0`)
+*Dummy mean baseline: **MAE = 38.73** | **RMSE = 50.08***
+
+| Model | Train R² | Test R² | MAE | RMSE |
+| :--- | :---: | :---: | :---: | :---: |
+| Linear Regression | 0.5639 | 0.5580 | 25.2921 | 33.2940 |
+| HistGradientBoosting (Baseline) | 0.8480 | 0.8351 | 13.9272 | 20.3351 |
+| Random Forest | 0.9790 | 0.8517 | 11.9520 | 19.2829 |
+| **HistGradientBoosting (Tuned)**\* | — | **0.8632** | **12.24** | **18.52** |
+
+*\*Values from the notebook's final summary run (output cell pending re-run).*
